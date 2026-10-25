@@ -8,6 +8,7 @@ export const skills: Skill[] = [
   { name: "MongoDB & SQL", level: 85, category: "database" },
   { name: "Python & FastAPI", level: 75, category: "backend" },
   { name: "C# & .NET", level: 80, category: "backend" },
+  { name: "NEST JS", level: 75, category: "backend" },
   { name: "HTML & CSS", level: 95, category: "frontend" },
   { name: "Tailwind CSS", level: 90, category: "frontend" },
   { name: "Git & GitHub", level: 90, category: "tools" },
