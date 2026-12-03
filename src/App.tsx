@@ -17,7 +17,7 @@ import Footer from './components/Footer';
 import ChatbotWidget from './components/Chatbot/ChatbotWidget';
 import Certificates from './components/Certificates';
 import { certificates } from './data/certificates';
-
+import ChristmasTheme from './components/christmas/ChristmasTheme'
 
 
 
@@ -35,6 +35,7 @@ const App: React.FC = () => {
   <Footer />
 
   <ChatbotWidget />
+  <ChristmasTheme />
 </div>
   );
 };

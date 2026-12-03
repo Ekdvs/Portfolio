@@ -10,3 +10,41 @@ html, body, #root {
 body {
   margin: 0;
 }
+
+/* ---------- Snow ---------- */
+@keyframes snowfall {
+  0%   { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  100% { transform: translate3d(var(--drift, 40px), 110vh, 0) rotate(360deg); opacity: 0.9; }
+}
+.snowflake {
+  position: absolute;
+  top: -10vh;
+  color: #fff;
+  user-select: none;
+  animation: snowfall linear infinite;
+  text-shadow: 0 0 6px rgba(147, 197, 253, 0.8);
+}
+
+/* ---------- Santa sleigh: left → right, then right → left, looping ---------- */
+@keyframes sleigh-pass {
+  0%   { transform: translateX(-120%); }  /* start off-screen left */
+  45%  { transform: translateX(100vw); }  /* arrives off-screen right */
+  50%  { transform: translateX(100vw); }  /* short rest, turns around */
+  95%  { transform: translateX(-120%); }  /* arrives off-screen left */
+  100% { transform: translateX(-120%); }  /* short rest, turns around */
+}
+
+/* Mirror the image while it is off-screen so it always faces its direction */
+@keyframes sleigh-flip {
+  0%, 47%        { transform: scaleX(1); }   /* going right: faces right */
+  47.01%, 97%    { transform: scaleX(-1); }  /* going left: faces left */
+  97.01%, 100%   { transform: scaleX(1); }
+}
+
+.sleigh-pass { animation: sleigh-pass 40s linear infinite; }
+.sleigh-flip { animation: sleigh-flip 40s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sleigh-pass, .sleigh-flip { animation: none; }
+}
