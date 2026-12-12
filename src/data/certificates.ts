@@ -121,6 +121,18 @@ export const certificates: Certificate[] = [
     image: '/certificates/learnfi-cicd.png',
     description: 'Comprehensive CI/CD pipeline project covering AWS EC2 setup, Nginx reverse proxy, GitLab-Jenkins integration, SonarQube static analysis, Docker containerization, and end-to-end deployment automation.',
   },
+  {
+    id: 20,
+    name: 'Ansible - Level 1',
+    issuer: 'KodeKloud',
+    date: 'Dec 2026',
+    status: 'done',
+    tags: ['Ansible', 'DevOps', 'Automation', 'Linux', 'Inventory Management', 'Playbooks', 'Configuration Management'],
+    credentialId: '56407cad-ac5c-4186-84e8-c3fca459e33a',
+    url: 'https://engineer.kodekloud.com/certificate-verification/56407cad-ac5c-4186-84e8-c3fca459e33a',
+    image: '/certificates/kodekloud-ansible-level-1.png',
+    description: 'Hands-on Ansible Level 1 certification covering inventory management, Ansible playbooks, remote server administration, file and permission management, package installation, and configuration automation across multiple application servers.',
+},
   
   {
     id: 2,

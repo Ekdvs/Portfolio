@@ -12,6 +12,13 @@ const categoryColor: Record<Skill['category'], string> = {
   tools: 'bg-amber-400/15 text-amber-300 ring-amber-400/30',
 }
 
+const categoryMeta: Record<Skill['category'], { title: string; blurb: string }> = {
+  frontend: { title: 'Frontend', blurb: 'Interfaces & user experience' },
+  backend: { title: 'Backend', blurb: 'APIs, services & business logic' },
+  database: { title: 'Database', blurb: 'Data modeling & storage' },
+  tools: { title: 'Tools & DevOps', blurb: 'Workflow, delivery & cloud' },
+}
+
 const prefersReducedMotion =
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -83,7 +90,7 @@ const SkillBar: React.FC<{ skill: Skill; index: number }> = ({ skill, index }) =
     >
       <div className="mb-2 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <span className="text-sm font-medium text-slate-300">{skill.name}</span>
+          <span className="text-sm font-medium text-slate-300">{skill.name.trim()}</span>
           <span
             className={`hidden rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ring-1 sm:inline-block ${categoryColor[skill.category]}`}
           >
@@ -108,6 +115,47 @@ const SkillBar: React.FC<{ skill: Skill; index: number }> = ({ skill, index }) =
           {/* Shimmer sweep */}
           <div className="absolute inset-0 animate-pulse bg-white/10" />
         </div>
+      </div>
+    </div>
+  )
+}
+
+const TechCategoryCard: React.FC<{
+  category: Skill['category']
+  items: Skill[]
+  index: number
+}> = ({ category, items, index }) => {
+  const { ref, isInView } = useInView<HTMLDivElement>(0.2)
+  const delay = `${index * 120}ms`
+  const meta = categoryMeta[category]
+
+  return (
+    <div
+      ref={ref}
+      className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur transition-all duration-700 ease-out hover:-translate-y-1 hover:border-blue-400/40 hover:shadow-lg hover:shadow-blue-500/10"
+      style={{
+        transitionDelay: delay,
+        opacity: isInView ? 1 : 0,
+        transform: isInView ? 'translateY(0)' : 'translateY(20px)',
+      }}
+    >
+      {/* Decorative glow */}
+      <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-blue-500/10 blur-3xl transition group-hover:bg-cyan-400/20" />
+
+      <div className="relative mb-4">
+        <h4 className="text-lg font-semibold text-white">{meta.title}</h4>
+        <p className="text-xs text-slate-400">{meta.blurb}</p>
+      </div>
+
+      <div className="relative flex flex-wrap gap-2">
+        {items.map((item) => (
+          <span
+            key={item.name}
+            className={`rounded-full px-3 py-1 text-xs font-medium ring-1 transition hover:scale-105 ${categoryColor[category]}`}
+          >
+            {item.name.trim()}
+          </span>
+        ))}
       </div>
     </div>
   )
@@ -141,6 +189,8 @@ const StatCard: React.FC<{ number: string; label: string; index: number }> = ({
 
 const Skills: React.FC<SkillsProps> = ({ skills }) => {
   const { ref: headingRef, isInView: headingInView } = useInView<HTMLHeadingElement>()
+  const { ref: stackHeadingRef, isInView: stackHeadingInView } =
+    useInView<HTMLHeadingElement>()
 
   const stats = [
     { number: '10+', label: 'Major Projects' },
@@ -148,6 +198,13 @@ const Skills: React.FC<SkillsProps> = ({ skills }) => {
     { number: '10+', label: 'Certifications' },
     { number: '0', label: 'Research Papers' },
   ]
+
+  const categories = (Object.keys(categoryMeta) as Skill['category'][])
+    .map((category) => ({
+      category,
+      items: skills.filter((s) => s.category === category),
+    }))
+    .filter((group) => group.items.length > 0)
 
   return (
     <section
@@ -172,6 +229,31 @@ const Skills: React.FC<SkillsProps> = ({ skills }) => {
           {skills.map((skill, index) => (
             <SkillBar key={skill.name} skill={skill} index={index} />
           ))}
+        </div>
+
+        {/* Modern Tech Stack */}
+        <div className="mt-24">
+          <h3
+            ref={stackHeadingRef}
+            className="mb-10 text-center text-3xl font-bold tracking-tight text-white transition-all duration-700 ease-out"
+            style={{
+              opacity: stackHeadingInView ? 1 : 0,
+              transform: stackHeadingInView ? 'translateY(0)' : 'translateY(-12px)',
+            }}
+          >
+            Modern <span className="text-blue-400">Tech Stack</span>
+          </h3>
+
+          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
+            {categories.map((group, index) => (
+              <TechCategoryCard
+                key={group.category}
+                category={group.category}
+                items={group.items}
+                index={index}
+              />
+            ))}
+          </div>
         </div>
 
         {/* Stats */}
