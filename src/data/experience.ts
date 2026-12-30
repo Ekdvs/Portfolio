@@ -17,20 +17,5 @@ export const experience: Experience[] = [
       'Participating in code reviews and improving application performance.',
     ],
   },
-  {
-    id: 2,
-    role: 'Full Stack Development Intern',
-    company: 'Decode Labs',
-    type: 'Internship',
-    startDate: '7 June 2026',
-    endDate: '7 July 2026',
-    location: 'Remote',
-    mode: 'Remote / Virtual',
-    current: false,
-    description: [
-      'Worked on assigned full-stack projects and milestone-based development.',
-      'Participated in mentor-led sessions and training programs.',
-      'Gained hands-on experience in real-world development workflow.',
-    ],
-  },
+  
 ];
