@@ -7,7 +7,7 @@ export const profile = {
   location: "Sri Lanka",
   github: "https://github.com/Ekdvs",
   linkedin: "https://linkedin.com/in/vishwa-sampath",
-  portfolio: "https://ekdvs.github.io/Portfolio/",
+  portfolio: "https://www.vishwasampath.tech",
   summary:
     "Full Stack Developer with experience in MERN, Spring Boot, cloud deployment, and AI-powered systems.",
 };
