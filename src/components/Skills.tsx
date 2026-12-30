@@ -13,12 +13,7 @@ const categoryColor: Record<Skill['category'], string> = {
   tools: 'bg-amber-400/15 text-amber-300 ring-amber-400/30',
 }
 
-const categoryMeta: Record<Skill['category'], { title: string; blurb: string }> = {
-  frontend: { title: 'Frontend', blurb: 'Interfaces & user experience' },
-  backend: { title: 'Backend', blurb: 'APIs, services & business logic' },
-  database: { title: 'Database', blurb: 'Data modeling & storage' },
-  tools: { title: 'Tools & DevOps', blurb: 'Workflow, delivery & cloud' },
-}
+
 
 const prefersReducedMotion =
   typeof window !== 'undefined' &&
@@ -121,46 +116,7 @@ const SkillBar: React.FC<{ skill: Skill; index: number }> = ({ skill, index }) =
   )
 }
 
-const TechCategoryCard: React.FC<{
-  category: Skill['category']
-  items: Skill[]
-  index: number
-}> = ({ category, items, index }) => {
-  const { ref, isInView } = useInView<HTMLDivElement>(0.2)
-  const delay = `${index * 120}ms`
-  const meta = categoryMeta[category]
 
-  return (
-    <div
-      ref={ref}
-      className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur transition-all duration-700 ease-out hover:-translate-y-1 hover:border-blue-400/40 hover:shadow-lg hover:shadow-blue-500/10"
-      style={{
-        transitionDelay: delay,
-        opacity: isInView ? 1 : 0,
-        transform: isInView ? 'translateY(0)' : 'translateY(20px)',
-      }}
-    >
-      {/* Decorative glow */}
-      <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-blue-500/10 blur-3xl transition group-hover:bg-cyan-400/20" />
-
-      <div className="relative mb-4">
-        <h4 className="text-lg font-semibold text-white">{meta.title}</h4>
-        <p className="text-xs text-slate-400">{meta.blurb}</p>
-      </div>
-
-      <div className="relative flex flex-wrap gap-2">
-        {items.map((item) => (
-          <span
-            key={item.name}
-            className={`rounded-full px-3 py-1 text-xs font-medium ring-1 transition hover:scale-105 ${categoryColor[category]}`}
-          >
-            {item.name.trim()}
-          </span>
-        ))}
-      </div>
-    </div>
-  )
-}
 
 const StatCard: React.FC<{ number: string; label: string; index: number }> = ({
   number,
@@ -190,9 +146,7 @@ const StatCard: React.FC<{ number: string; label: string; index: number }> = ({
 
 const Skills: React.FC<SkillsProps> = ({ skills }) => {
   const { ref: headingRef, isInView: headingInView } = useInView<HTMLHeadingElement>()
-  const { ref: stackHeadingRef, isInView: stackHeadingInView } =
-    useInView<HTMLHeadingElement>()
-
+  
   const stats = [
     { number: '10+', label: 'Major Projects' },
     { number: '3', label: 'Hackathons' },
@@ -200,12 +154,7 @@ const Skills: React.FC<SkillsProps> = ({ skills }) => {
     { number: '0', label: 'Research Papers' },
   ]
 
-  const categories = (Object.keys(categoryMeta) as Skill['category'][])
-    .map((category) => ({
-      category,
-      items: skills.filter((s) => s.category === category),
-    }))
-    .filter((group) => group.items.length > 0)
+  
 
   return (
     <section
