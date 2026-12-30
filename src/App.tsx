@@ -17,7 +17,6 @@ import Footer from './components/Footer';
 import ChatbotWidget from './components/Chatbot/ChatbotWidget';
 import Certificates from './components/Certificates';
 import { certificates } from './data/certificates';
-import TechStack from './components/TechStack';
 import ChristmasTheme from './components/christmas/ChristmasTheme';
 
 
@@ -32,7 +31,7 @@ const App: React.FC = () => {
   <Projects projects={projects} />
   <Certificates certificates={certificates} />
   <Skills skills={skills} />
-  <TechStack/>
+
   <Contact />
   <Footer />
 

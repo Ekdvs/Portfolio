@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import type { Skill } from '../types'
+import TechStack from './TechStack';
 
 interface SkillsProps {
   skills: Skill[]
@@ -233,27 +234,7 @@ const Skills: React.FC<SkillsProps> = ({ skills }) => {
 
         {/* Modern Tech Stack */}
         <div className="mt-24">
-          <h3
-            ref={stackHeadingRef}
-            className="mb-10 text-center text-3xl font-bold tracking-tight text-white transition-all duration-700 ease-out"
-            style={{
-              opacity: stackHeadingInView ? 1 : 0,
-              transform: stackHeadingInView ? 'translateY(0)' : 'translateY(-12px)',
-            }}
-          >
-            Modern <span className="text-blue-400">Tech Stack</span>
-          </h3>
-
-          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
-            {categories.map((group, index) => (
-              <TechCategoryCard
-                key={group.category}
-                category={group.category}
-                items={group.items}
-                index={index}
-              />
-            ))}
-          </div>
+          <TechStack/>
         </div>
 
         {/* Stats */}

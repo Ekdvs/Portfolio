@@ -212,19 +212,13 @@ const TechStack: React.FC = () => {
   const visible = groups.filter((g) => active === 'all' || g.id === active)
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-slate-950 text-white">
+    <main className="relative min-h-screen overflow-hidden  text-white">
       {/* Background glows */}
-      <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl" />
+      <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-fullblur-3xl" />
       <div className="pointer-events-none absolute -right-40 top-1/3 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-6xl px-6 py-16">
-        {/* Back link (swap for <Link to="/"> if you use react-router) */}
-        <a
-          href="/#skills"
-          className="mb-10 inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-blue-400"
-        >
-          <span aria-hidden>←</span> Back to portfolio
-        </a>
+      
 
         {/* Header */}
         <header className="mb-12 text-center">
